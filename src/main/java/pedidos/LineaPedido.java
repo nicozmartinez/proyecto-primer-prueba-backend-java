@@ -1,6 +1,6 @@
-package com.example.pedidos;
+package pedidos;
 
-import com.example.productos.Producto;
+import productos.Producto;
 
 public class LineaPedido {
 

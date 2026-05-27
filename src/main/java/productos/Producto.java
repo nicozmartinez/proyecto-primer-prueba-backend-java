@@ -1,4 +1,4 @@
-package com.example.productos;
+package productos;
 
 public abstract class Producto {
 
@@ -28,10 +28,10 @@ public abstract class Producto {
         this.stock -= cantidad;
     }
 
-    public abstract String tipo();
+    public abstract String getTipo();
 
     @Override
     public String toString() {
-        return id + " | " + nombre + " | $" + precio + " | stock: " + stock;
+        return id + " | " + nombre + " | $" + precio + " | stock: " + stock + " | " + getTipo();
     }
 }

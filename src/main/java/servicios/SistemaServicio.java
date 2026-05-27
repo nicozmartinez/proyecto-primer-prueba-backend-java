@@ -1,10 +1,10 @@
-package com.example.servicios;
+package servicios;
 
 import java.util.*;
 
-import com.example.productos.*;
-import com.example.pedidos.*;
-import com.example.excepciones.StockInsuficienteException;
+import productos.*;
+import pedidos.*;
+import excepciones.StockInsuficienteException;
 
 public class SistemaServicio {
 
@@ -15,13 +15,10 @@ public class SistemaServicio {
     public void agregarProducto() {
 
         System.out.print("Nombre: ");
-        String nombre = scanner.next();
+        String nombre = scanner.nextLine();
 
-        System.out.print("Precio: ");
-        double precio = scanner.nextDouble();
-
-        System.out.print("Stock: ");
-        int stock = scanner.nextInt();
+        double precio = leerDouble("Precio: ");
+        int stock = leerInt("Stock: ");
 
         Producto p = new Comida(nombre, precio, stock);
         productos.add(p);
@@ -35,8 +32,7 @@ public class SistemaServicio {
 
     public void buscarProducto() {
 
-        System.out.print("ID: ");
-        int id = scanner.nextInt();
+        int id = leerInt("ID: ");
 
         for (Producto p : productos) {
             if (p.getId() == id) {
@@ -50,17 +46,13 @@ public class SistemaServicio {
 
     public void actualizarProducto() {
 
-        System.out.print("ID: ");
-        int id = scanner.nextInt();
+        int id = leerInt("ID: ");
 
         for (Producto p : productos) {
             if (p.getId() == id) {
 
-                System.out.print("Nuevo precio: ");
-                p.setPrecio(scanner.nextDouble());
-
-                System.out.print("Nuevo stock: ");
-                p.setStock(scanner.nextInt());
+                p.setPrecio(leerDouble("Nuevo precio: "));
+                p.setStock(leerInt("Nuevo stock: "));
 
                 System.out.println("Actualizado");
                 return;
@@ -69,9 +61,7 @@ public class SistemaServicio {
     }
 
     public void eliminarProducto() {
-        System.out.print("ID: ");
-        int id = scanner.nextInt();
-
+        int id = leerInt("ID: ");
         productos.removeIf(p -> p.getId() == id);
     }
 
@@ -81,13 +71,10 @@ public class SistemaServicio {
 
         while (true) {
 
-            System.out.print("ID producto (0 para salir): ");
-            int id = scanner.nextInt();
-
+            int id = leerInt("ID producto (0 para salir): ");
             if (id == 0) break;
 
-            System.out.print("Cantidad: ");
-            int cant = scanner.nextInt();
+            int cant = leerInt("Cantidad: ");
 
             for (Producto p : productos) {
 
@@ -99,7 +86,6 @@ public class SistemaServicio {
                         }
 
                         p.descontarStock(cant);
-
                         pedido.agregarLinea(new LineaPedido(p, cant));
 
                         System.out.println("Agregado al pedido");
@@ -114,7 +100,6 @@ public class SistemaServicio {
         }
 
         pedidos.add(pedido);
-
         System.out.println("Pedido creado. Total: $" + pedido.total());
     }
 
@@ -122,6 +107,29 @@ public class SistemaServicio {
 
         for (Pedido p : pedidos) {
             System.out.println("Pedido #" + p.getId() + " Total: $" + p.total());
+        }
+    }
+
+    // 🔥 Métodos seguros (evitan InputMismatch)
+    private int leerInt(String mensaje) {
+        while (true) {
+            try {
+                System.out.print(mensaje);
+                return Integer.parseInt(scanner.nextLine());
+            } catch (Exception e) {
+                System.out.println("Número inválido");
+            }
+        }
+    }
+
+    private double leerDouble(String mensaje) {
+        while (true) {
+            try {
+                System.out.print(mensaje);
+                return Double.parseDouble(scanner.nextLine());
+            } catch (Exception e) {
+                System.out.println("Número inválido");
+            }
         }
     }
 }

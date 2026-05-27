@@ -1,6 +1,6 @@
 package com.example;
 import java.util.Scanner;
-import com.example.servicios.SistemaServicio;
+import servicios.SistemaServicio;
 
 public class Main {
 

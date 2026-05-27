@@ -1,4 +1,4 @@
-package com.example.productos;
+package productos;
 
 public class Bebida extends Producto {
 
@@ -7,7 +7,7 @@ public class Bebida extends Producto {
     }
 
     @Override
-    public String tipo() {
+    public String getTipo() {
         return "Bebida";
     }
 }

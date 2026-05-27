@@ -1,4 +1,4 @@
-package com.example.excepciones;
+package excepciones;
 
 public class StockInsuficienteException extends Exception {
 

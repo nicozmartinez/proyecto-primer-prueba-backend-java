@@ -1,4 +1,4 @@
-package com.example.pedidos;
+package pedidos;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -16,10 +16,6 @@ public class Pedido {
 
     public int getId() {
         return id;
-    }
-
-    public List<LineaPedido> getLineas() {
-        return lineas;
     }
 
     public void agregarLinea(LineaPedido linea) {
